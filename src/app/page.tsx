@@ -1,428 +1,198 @@
-import {
-  ArrowUpRight,
-  Award,
-  BookOpen,
-  Building,
-  Code,
-  ExternalLink,
-  FlaskConical,
-  GraduationCap,
-  Mail,
-  MapPin,
-  School,
-  Users
-} from "lucide-react";
 import Link from "next/link";
-import { Badge } from "~/components/ui/badge";
-import { Button } from "~/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "~/components/ui/card";
-import { awards, education, experiences, researchInterests } from "~/lib/data";
+  ArrowRight,
+  ArrowUpRight,
+  Coffee,
+  Mail,
+  CalendarDays,
+  Camera,
+} from "lucide-react";
+import { BrandMark } from "~/components/BrandMark";
+import { Postcards } from "~/components/Postcards";
+import { getBlogPosts } from "~/lib/posts";
 
-export default function HomePage() {
-  const researchExperience = experiences.filter(
-    (exp) => exp.type === "research",
-  );
-  const teachingExperience = experiences.filter(
-    (exp) => exp.type === "teaching",
-  );
-  const professionalExperience = experiences.filter(
-    (exp) => exp.type === "professional",
-  );
-  const leadershipExperience = experiences.filter(
-    (exp) => exp.type === "leadership",
-  );
+const work = [
+  {
+    name: "Racetix",
+    brand: "racetix",
+    description: "Selling race tickets and scanning them at the gate.",
+    href: "/projects/racetix",
+  },
+  {
+    name: "HRIStudio",
+    brand: "hristudio",
+    description: "A way to run and record human–robot studies.",
+    href: "/projects#hristudio",
+  },
+  {
+    name: "beenvoice",
+    brand: "beenvoice",
+    description: "Tracking time and sending invoices for freelance work.",
+    href: "/projects#beenvoice",
+  },
+  {
+    name: "Puter",
+    brand: "puter",
+    description: "Live process and performance data for macOS.",
+    href: "/projects#puter",
+  },
+];
 
+const outside = [
+  {
+    icon: Coffee,
+    href: "/coffee",
+    title: "Coffee map",
+    body: "The cafés I’ve visited around Lewisburg and Boston.",
+  },
+  {
+    icon: Camera,
+    href: "/travel",
+    title: "Travel photos",
+    body: "Formula One weekends, conferences and a summer in Europe.",
+  },
+  {
+    icon: CalendarDays,
+    href: "/october",
+    title: "October 2019",
+    body: "A little corner of the internet where it’s still October.",
+  },
+];
+
+export default async function HomePage() {
+  const posts = await getBlogPosts();
   return (
-    <div className="space-y-12">
-      {/* Hero Section */}
-      <section className="animate-fade-in-up space-y-6">
-        <div className="space-y-4">
-          <h1 className="animate-fade-in-up-delay-1 text-3xl font-bold">
-            Sean O&apos;Connor
-          </h1>
-          <p className="animate-fade-in-up-delay-2 text-xl text-muted-foreground">
-            Computer Science and Engineering student passionate about
-            human-robot interaction and developing technologies that make robots
-            better collaborators with humans.
-          </p>
-          <div className="animate-fade-in-up-delay-3 flex flex-wrap gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-1">
-              <Mail className="h-4 w-4" />
-              <a href="mailto:sean@soconnor.dev" className="hover:text-primary">
-                sean@soconnor.dev
-              </a>
-            </div>
-            <div className="flex items-center gap-1">
-              <Mail className="h-4 w-4" />
-              <a
-                href="mailto:sso005@bucknell.edu"
-                className="hover:text-primary"
+    <div className="postcard-home">
+      <div className="welcome">
+        <div className="introduction">
+          <h1>
+            Hi, I’m{" "}
+            <em>
+              Sean
+              <svg
+                viewBox="0 0 204 18"
+                preserveAspectRatio="none"
+                aria-hidden="true"
               >
-                sso005@bucknell.edu
-              </a>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <GraduationCap className="h-4 w-4" />
-              Bucknell University
-            </div>
-            <div className="flex items-center gap-1">
-              <MapPin className="h-4 w-4" />
-              Lewisburg, PA
-            </div>
+                <path
+                  d="M2 16C42 1 149 -4 202 9C145 3 73 6 2 16Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </em>
+            .
+          </h1>
+          <p>
+            I’m a software engineer at{" "}
+            <Link href="/experience#professional-experience">Kibu</Link>. I also
+            run <a href="https://hadlock.tech">Hadlock Technologies</a> and study
+            computer engineering at{" "}
+            <a href="/experience#education">Boston University</a>.
+          </p>
+          <p>
+            I got my start writing software for race day at Riverhead Raceway.
+            At Bucknell, I built tools to study how people interact with robots.
+          </p>
+          <nav aria-label="Get in touch" className="correspondence">
+            <a href="mailto:sean@soconnor.dev">
+              <Mail aria-hidden="true" size={17} /> Email
+            </a>
+            <a href="https://github.com/soconnor0919">
+              GitHub <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+            <a href="https://linkedin.com/in/bu-soconnor">
+              LinkedIn <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+          </nav>
+        </div>
+        <Postcards />
+      </div>
+      <div className="home-columns">
+        <section id="work">
+          <div className="index-head">
+            <h2>Selected work</h2>
+            <Link href="/projects">
+              All projects <ArrowRight aria-hidden="true" size={16} />
+            </Link>
           </div>
-          <div className="animate-fade-in-up-delay-4 flex gap-3">
-            <Button variant="outline" asChild className="button-hover">
-              <Link href="/cv">
-                <ExternalLink className="mr-2 h-4 w-4" />
-                View CV
-              </Link>
-            </Button>
-            <Button variant="outline" asChild className="button-hover">
-              <Link href="/publications">
-                <BookOpen className="mr-2 h-4 w-4" />
-                Publications
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Research Interests */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Research Interests</h2>
-        <div className="animate-fade-in-up-delay-1">
-          <Card className="card-hover">
-            <CardContent className="pt-6">
-              <p className="leading-relaxed text-muted-foreground">
-                {researchInterests}
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Education */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Education</h2>
-        <div className="animate-fade-in-up-delay-1">
-          <Card className="card-hover">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <CardTitle className="mb-1">
-                    {education.institution}
-                  </CardTitle>
-                  <CardDescription>{education.location}</CardDescription>
-                </div>
-                <School className="h-5 w-5 text-muted-foreground" />
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-3 pt-0">
-              <div>
-                <p className="font-medium">{education.degree}</p>
-                <p className="text-sm text-muted-foreground">
-                  Expected {education.expectedGraduation}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary">
-                  Engineering GPA: {education.gpa}
-                </Badge>
-                <Badge variant="outline">
-                  Dean&apos;s List: {education.deansListSemesters.length}{" "}
-                  semesters
-                </Badge>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Research Experience */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Research Experience</h2>
-        <div className="space-y-6">
-          {researchExperience.map((exp, index) => (
-            <div
-              key={index}
-              className={`animate-fade-in-up-delay-${index + 1}`}
+          {work.map((item) => (
+            <Link
+              key={item.brand}
+              className="index-item work-item"
+              href={item.href}
             >
-              <Card className="card-hover">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <CardTitle className="mb-1">{exp.title}</CardTitle>
-                      <CardDescription>{exp.organization}</CardDescription>
-                      <CardDescription className="text-xs">
-                        {exp.location} • {exp.period}
-                      </CardDescription>
-                    </div>
-                    <FlaskConical className="h-5 w-5 text-muted-foreground" />
-                  </div>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <ul className="space-y-2 text-sm text-muted-foreground">
-                    {exp.description.map((item, itemIndex) => (
-                      <li key={itemIndex} className="flex items-start gap-2">
-                        <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-muted-foreground" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
+              <BrandMark brand={item.brand} />
+              <span>
+                <strong>{item.name}</strong>
+                <span>{item.description}</span>
+              </span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          ))}
+        </section>
+        <section id="writing">
+          <div className="index-head">
+            <h2>Writing</h2>
+            <Link href="/blog">
+              All writing <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+          </div>
+          {posts.slice(0, 4).map((post) => (
+            <Link
+              key={post.slug}
+              className="index-item writing-item"
+              href={`/blog/${post.slug}`}
+            >
+              <span>
+                <time dateTime={post.publishedAt}>
+                  {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                    month: "short",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  })}
+                </time>
+                <strong>{post.title}</strong>
+              </span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          ))}
+        </section>
+      </div>
+      <section id="about" className="pastimes">
+        <h2>Outside work</h2>
+        <div>
+          {outside.map(({ icon: Icon, href, title, body }) => (
+            <Link key={href} className="pastime" href={href}>
+              <Icon aria-hidden="true" size={26} strokeWidth={1.6} />
+              <strong>
+                {title} <ArrowUpRight aria-hidden="true" size={16} />
+              </strong>
+              <span>{body}</span>
+            </Link>
           ))}
         </div>
       </section>
-
-      {/* Professional Experience Highlights */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">
-          Professional Experience Highlights
-        </h2>
-        <div className="space-y-6">
-          {professionalExperience.slice(0, 2).map((exp, index) => (
-            <div
-              key={index}
-              className={`animate-fade-in-up-delay-${index + 1}`}
-            >
-              <Card className="card-hover">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <CardTitle className="mb-1">{exp.title}</CardTitle>
-                      <CardDescription>{exp.organization}</CardDescription>
-                      <CardDescription className="text-xs">
-                        {exp.location} • {exp.period}
-                      </CardDescription>
-                    </div>
-                    <Building className="h-5 w-5 text-muted-foreground" />
-                  </div>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <ul className="space-y-2 text-sm text-muted-foreground">
-                    {exp.description.slice(0, 3).map((item, itemIndex) => (
-                      <li key={itemIndex} className="flex items-start gap-2">
-                        <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-muted-foreground" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Teaching Experience */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Teaching Experience</h2>
-        <div className="grid-equal-height grid gap-6 md:grid-cols-2">
-          {teachingExperience.slice(0, 4).map((exp, index) => (
-            <div
-              key={index}
-              className={`animate-fade-in-up-delay-${index + 1}`}
-            >
-              <Card className="card-hover card-full-height">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center gap-2">
-                    <GraduationCap className="h-5 w-5 flex-shrink-0" />
-                    <div className="min-w-0">
-                      <CardTitle className="mb-1 break-words text-base leading-tight">
-                        {exp.title}
-                      </CardTitle>
-                      <CardDescription className="break-words text-xs">
-                        {exp.organization}
-                      </CardDescription>
-                      <CardDescription className="text-xs">
-                        {exp.period}
-                      </CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="card-content-stretch pt-0">
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {exp.description[0]}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Leadership & Activities */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Leadership & Activities</h2>
-        <div className="grid-equal-height grid gap-6 md:grid-cols-2">
-          {leadershipExperience.map((exp, index) => (
-            <div
-              key={index}
-              className={`animate-fade-in-up-delay-${index + 1}`}
-            >
-              <Card className="card-hover card-full-height">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center gap-2">
-                    <Users className="h-5 w-5 flex-shrink-0" />
-                    <div className="min-w-0">
-                      <CardTitle className="mb-1 break-words text-base leading-tight">
-                        {exp.title}
-                      </CardTitle>
-                      <CardDescription className="break-words text-xs">
-                        {exp.organization}
-                      </CardDescription>
-                      <CardDescription className="text-xs">
-                        {exp.period}
-                      </CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="card-content-stretch pt-0">
-                  <ul className="space-y-1 text-sm text-muted-foreground">
-                    {exp.description.slice(0, 2).map((item, itemIndex) => (
-                      <li key={itemIndex} className="flex items-start gap-2">
-                        <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-muted-foreground" />
-                        <span className="break-words">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Recent Awards & Recognition */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Recent Awards & Recognition</h2>
-        <div className="grid-equal-height grid gap-4 md:grid-cols-2">
-          {awards.map((award, index) => (
-            <div
-              key={index}
-              className={`animate-fade-in-up-delay-${index + 1}`}
-            >
-              <Card className="card-hover card-full-height">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center gap-2">
-                    <Award className="h-5 w-5 flex-shrink-0" />
-                    <div className="min-w-0">
-                      <CardTitle className="mb-1 break-words text-base leading-tight">
-                        {award.title}
-                      </CardTitle>
-                      {award.organization && (
-                        <CardDescription className="break-words">
-                          {award.organization} • {award.year}
-                        </CardDescription>
-                      )}
-                    </div>
-                  </div>
-                </CardHeader>
-                {award.description && (
-                  <CardContent className="card-content-stretch pt-0">
-                    <p className="break-words text-sm leading-relaxed text-muted-foreground">
-                      {award.description}
-                    </p>
-                  </CardContent>
-                )}
-              </Card>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Quick Links */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Explore More</h2>
-        <div className="grid-equal-height grid gap-6 md:grid-cols-3">
-          <div className="animate-fade-in-up-delay-1">
-            <Card className="card-hover card-full-height">
-              <CardHeader className="pb-3">
-                <div className="flex items-center gap-2">
-                  <Code className="h-5 w-5 flex-shrink-0" />
-                  <CardTitle className="mb-1 break-words">Projects</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="card-content-stretch pt-0">
-                <div className="flex h-full flex-col">
-                  <p className="break-words leading-relaxed text-muted-foreground">
-                    Explore my featured projects including HRIStudio, machine
-                    learning research, and web applications.
-                  </p>
-                  <Button variant="outline" asChild className="mt-auto w-full">
-                    <Link href="/projects">
-                      View Projects
-                      <ArrowUpRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="animate-fade-in-up-delay-2">
-            <Card className="card-hover card-full-height">
-              <CardHeader className="pb-3">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="h-5 w-5 flex-shrink-0" />
-                  <CardTitle className="mb-1 break-words">
-                    Publications
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="card-content-stretch pt-0">
-                <div className="flex h-full flex-col">
-                  <p className="break-words leading-relaxed text-muted-foreground">
-                    Read my peer-reviewed publications in human-robot
-                    interaction research.
-                  </p>
-                  <Button variant="outline" asChild className="mt-auto w-full">
-                    <Link href="/publications">
-                      View Publications
-                      <ArrowUpRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="animate-fade-in-up-delay-3">
-            <Card className="card-hover card-full-height">
-              <CardHeader className="pb-3">
-                <div className="flex items-center gap-2">
-                  <ExternalLink className="h-5 w-5 flex-shrink-0" />
-                  <CardTitle className="mb-1 break-words">
-                    Complete CV
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="card-content-stretch pt-0">
-                <div className="flex h-full flex-col">
-                  <p className="break-words leading-relaxed text-muted-foreground">
-                    View my complete academic and professional curriculum vitae.
-                  </p>
-                  <Button variant="outline" asChild className="mt-auto w-full">
-                    <Link href="/cv">
-                      View CV
-                      <ArrowUpRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
+      <div className="home-notes">
+        <section id="research">
+          <h2>Research</h2>
+          <p>
+            At Bucknell, I built{" "}
+            <Link href="/projects#hristudio">HRIStudio</Link> so researchers
+            could control a robot behind the scenes and record what happened.
+            That work became my honors thesis and{" "}
+            <Link href="/publications">two IEEE RO-MAN papers</Link>.
+          </p>
+        </section>
+        <section id="experience">
+          <h2>Experience</h2>
+          <p>
+            I taught and tutored at Bucknell and led the electrical and
+            mechanical work on our Chem-E-Car team. Read about{" "}
+            <Link href="/experience">my work and education</Link> or open my{" "}
+            <Link href="/cv">résumé and CV</Link>.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }

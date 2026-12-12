@@ -1,13 +1,9 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 
-export const inter = Inter({
+export const instrument = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-export const playfair = Playfair_Display({
-  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-heading",
   display: "swap",
 });

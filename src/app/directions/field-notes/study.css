@@ -1,0 +1,125 @@
+.direction-main .field-notes {
+  --ink: #16253a;
+  --paper: #eef3f7;
+  --line: #adbccc;
+  --link: #17478c;
+  --blue: #183979;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1rem/1.6 system-ui,
+    sans-serif;
+  padding-inline: max(1rem, calc((100% - 60rem) / 2));
+}
+
+.direction-main .field-notes a {
+  color: var(--link);
+}
+
+.direction-main .field-notes a:focus-visible {
+  outline-color: currentColor;
+}
+
+.field-notes > nav,
+.field-notes > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  padding-block: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.field-notes > nav > a:first-child {
+  margin-inline-end: auto;
+}
+
+.field-notes .home-introduction {
+  position: relative;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  background: var(--blue);
+  color: #fff;
+}
+
+.field-notes .home-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.direction-main .field-notes h1 {
+  max-width: 10ch;
+  font-size: clamp(2.375rem, 8vw, 6.25rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 0.99;
+}
+
+.field-notes .home-title img {
+  width: clamp(88px, 16vw, 144px);
+  height: auto;
+  border-radius: 0;
+}
+
+.direction-main .field-notes .home-introduction p {
+  max-width: 54ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.direction-main .field-notes .home-introduction a {
+  color: #dceaff;
+}
+
+.field-notes > section {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 4fr);
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.direction-main .field-notes h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.field-notes > section > :not(h2) {
+  grid-column: 2;
+}
+
+.direction-main .field-notes #work ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+.field-notes #work li {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.field-notes #work li a {
+  display: block;
+  font-weight: 650;
+}
+
+@media (max-width: 600px) {
+  .field-notes > nav > a:first-child {
+    flex-basis: 100%;
+  }
+  .field-notes .home-title img {
+    width: 64px;
+  }
+  .field-notes > section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .field-notes > section > :not(h2) {
+    grid-column: 1;
+  }
+  .direction-main .field-notes #work ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

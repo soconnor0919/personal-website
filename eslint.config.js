@@ -37,7 +37,12 @@ export default tseslint.config(
     },
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: [
+            "scripts/check-text-first.ts",
+            "scripts/check-directions.ts",
+          ],
+        },
       },
     },
   },

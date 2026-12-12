@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { Badge } from "~/components/ui/badge";
 import fs from "fs";
 import path from "path";
-import { BreadcrumbUpdater } from "~/components/BreadcrumbUpdater";
+import Link from "next/link";
+import { PageShell } from "~/components/PageShell";
 
 interface BlogPostMetadata {
   title: string;
@@ -58,35 +59,44 @@ export default async function BlogPost({ params }: PageProps) {
   }
 
   return (
-    <article className="animate-fade-in-up space-y-8">
-      <BreadcrumbUpdater title={metadata.title} />
-      <div className="mb-8">
-        {/* <Button variant="ghost" asChild className="-ml-4 text-muted-foreground mb-4">
-                    <Link href="/blog">
-                        <ArrowLeft className="mr-2 h-4 w-4" />
-                        Back to Blog
-                    </Link>
-                </Button> */}
+    <PageShell
+      as="article"
+      heading={
+        <>
+          <Link href="/blog" className="parent-page-link">
+            ← All writing
+          </Link>
+          <header className="article-page-header">
+            <p className="eyebrow">From the notebook</p>
+            <h1>{metadata.title}</h1>
+            {metadata.summary && (
+              <p className="article-page-summary">{metadata.summary}</p>
+            )}
 
-        <h1 className="mb-4 text-3xl font-bold">{metadata.title}</h1>
-
-        <div className="mb-6 flex flex-wrap items-center gap-4 text-muted-foreground">
-          <time dateTime={metadata.publishedAt}>{metadata.publishedAt}</time>
-          {metadata.tags && (
-            <div className="flex flex-wrap gap-2">
-              {metadata.tags.map((tag: string) => (
-                <Badge key={tag} variant="secondary">
-                  {tag}
-                </Badge>
-              ))}
+            <div className="article-page-meta">
+              <time dateTime={metadata.publishedAt}>
+                {metadata.publishedAt}
+              </time>
+              {metadata.tags && (
+                <div className="article-page-tags">
+                  {metadata.tags.map((tag: string) => (
+                    <Badge key={tag} variant="secondary">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </div>
-
-      <div className="prose prose-zinc max-w-none dark:prose-invert">
+          </header>
+        </>
+      }
+    >
+      <div className="article-page-body prose prose-zinc">
         <Post />
       </div>
-    </article>
+      <Link href="/blog" className="article-page-return">
+        ← More writing
+      </Link>
+    </PageShell>
   );
 }

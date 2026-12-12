@@ -1,0 +1,394 @@
+.direction-main .home-work-links a + a {
+  margin-inline-start: 0.75em;
+}
+
+/* Keep the original Directory composition available in the study. */
+.direction-main .directory-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 2fr) minmax(0, 4fr);
+  column-gap: clamp(2rem, 6vw, 4rem);
+}
+
+.direction-main .directory-layout .home-introduction {
+  grid-row: 1 / span 4;
+  padding: 0 0 1.5rem;
+}
+
+.direction-main .directory-layout .home-title {
+  display: grid;
+  justify-content: start;
+}
+
+.directory-layout .home-title img {
+  order: -1;
+}
+
+.direction-main .directory-layout .home-title h1 {
+  max-width: 13ch;
+  font:
+    700 clamp(1.875rem, 4vw, 2.5rem)/1.05 system-ui,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.direction-main .directory-layout #work li + li {
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 640px), print {
+  .direction-main .directory-layout {
+    display: block;
+  }
+
+  .direction-main .directory-layout .home-title {
+    display: flex;
+  }
+}
+
+.reading-main .directory-home {
+  --home-feature-accent: #a32026;
+  font-size: 1rem;
+}
+
+.reading-main .directory-home .home-introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+  padding: 0.25rem 0 1.75rem;
+}
+
+.reading-main .directory-home .home-title {
+  display: contents;
+}
+
+.reading-main .directory-home .home-title h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.reading-main .directory-home .home-title img {
+  width: 76px;
+  border-radius: 0.5rem;
+}
+
+.reading-main .directory-home .home-bio {
+  grid-column: 1 / -1;
+  max-width: 59ch;
+  margin: 0;
+}
+
+.reading-main .directory-home .home-bio-lead {
+  display: block;
+  max-width: 43ch;
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.reading-main .directory-home > section {
+  min-width: 0;
+  padding-block: 1.2rem;
+  border-top: 1px solid var(--reading-rule);
+  margin: 0;
+}
+
+.reading-main .directory-home h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 680;
+}
+
+.reading-main .directory-home #work h2 {
+  font-size: 1.375rem;
+}
+
+.reading-main .directory-home #work ul {
+  display: grid;
+  list-style: none;
+  gap: 0.65rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.reading-main .directory-home #work li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.1rem;
+  padding: 0.35rem 0;
+  margin: 0;
+}
+
+.reading-main .directory-home #work .home-lead-project > a {
+  color: var(--home-feature-accent);
+  font-weight: 750;
+}
+
+.directory-home #work li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  font-weight: 650;
+}
+
+.directory-home .home-project-description {
+  color: var(--reading-muted);
+  max-width: 60ch;
+}
+
+.directory-home > section > p:last-child {
+  margin-bottom: 0;
+}
+
+.reading-main .directory-home .home-work-links {
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.directory-home > section:not(#work) > p {
+  max-width: 65ch;
+  margin-top: 0.45rem;
+}
+
+@media (min-width: 421px) {
+  .reading-main .directory-home #work li {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 1.25rem;
+  }
+}
+
+@media screen and (min-width: 641px) {
+  .reading-main .directory-home .home-introduction {
+    align-items: start;
+    gap: 0.65rem 2rem;
+    padding: 0.5rem 0 1.75rem;
+  }
+
+  .reading-main .directory-home .home-title img {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 144px;
+  }
+
+  .reading-main .directory-home .home-bio {
+    grid-column: 1;
+    font-size: 1.0625rem;
+  }
+
+  .reading-main .directory-home > section:not(#work) {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: baseline;
+  }
+
+  .directory-home > section:not(#work) > p {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .reading-main .directory-home {
+    --home-feature-accent: #ff9b9d;
+  }
+}
+
+.reading-main .brand-link,
+.reading-main .project-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.reading-main .brand-mark {
+  display: inline-grid;
+  flex: 0 0 1.5rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  place-items: center;
+  border-radius: 0.375rem;
+  background: #fff;
+  vertical-align: middle;
+}
+
+.reading-main .brand-inline {
+  white-space: nowrap;
+}
+
+.reading-main .brand-inline .brand-mark {
+  margin-inline-end: 0.35em;
+}
+
+.reading-main .brand-mark-dark {
+  background: #304a43;
+}
+
+.reading-main .brand-mark img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  color-scheme: light;
+}
+
+/* Keep the title and section links together above the reading column. */
+.reading-main .directory-page {
+  font-size: 1rem;
+}
+
+.directory-heading,
+.directory-content {
+  min-width: 0;
+}
+
+.reading-main .directory-heading .reading-page-heading {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.reading-main .directory-heading h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.875rem, 4vw, 2.875rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.reading-main .directory-heading .reading-page-heading p {
+  margin: 0;
+}
+
+.directory-heading {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--reading-rule);
+}
+
+.directory-content :is(.article-page-body, p) {
+  max-width: 72ch;
+}
+
+.directory-section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-block: 1rem 0;
+  font-size: 0.875rem;
+}
+
+.reading-main .directory-heading .publication-intro {
+  justify-content: flex-start;
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+}
+
+.directory-content > :first-child,
+.directory-content > :first-child > :first-child {
+  margin-top: 0;
+}
+
+.directory-content > section + section {
+  margin-top: 1.5rem;
+}
+
+.reading-main .directory-page .article-page-header {
+  margin-block: 0.8rem 0;
+}
+
+.reading-main .directory-heading .record-intro > a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.reading-main .project-section > h2 {
+  font-size: 1.375rem;
+  margin-bottom: 1rem;
+}
+
+.project-grid {
+  display: grid;
+  gap: 1.75rem 2rem;
+  align-items: start;
+}
+
+.reading-main .project-grid .project-row {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.reading-main .project-grid .project-title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.reading-main .project-grid .project-row > .reading-image {
+  margin: 0 0 0.8rem;
+}
+
+.reading-main .project-grid .project-row > .reading-image > a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 11.5rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--reading-link) 6%, transparent);
+  cursor: zoom-in;
+}
+
+.reading-main .project-grid .project-row > .reading-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0.65rem;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+}
+
+.reading-main .project-grid .reading-disclosure {
+  margin-top: 0;
+  border: 0;
+}
+
+.reading-main .project-grid .reading-disclosure summary {
+  width: fit-content;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding-block: 0.2rem;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 701px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Keep portrait captures next to their project copy. */
+.reading-main .project-grid .project-row:has(> .reading-image-narrow) {
+  display: grid;
+  grid-template-columns: clamp(6.5rem, 20vw, 10rem) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(0.75rem, 2.5vw, 1.25rem);
+  align-items: start;
+}
+
+.reading-main .project-grid .project-row > .reading-image-narrow {
+  grid-row: 1 / span 3;
+  margin: 0;
+}
+
+.reading-main .project-grid .project-row > .reading-image-narrow > a {
+  aspect-ratio: 2 / 3;
+  min-height: 11rem;
+}

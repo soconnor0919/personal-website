@@ -1,0 +1,12 @@
+# Local notes, editor settings and build artifacts
+.claude/
+.impeccable/
+.rules
+.DS_Store
+**/.DS_Store
+*.tsbuildinfo
+.env*
+DESIGN.md
+PRODUCT.md
+REDESIGN.md
+VISUAL-PROVENANCE.md

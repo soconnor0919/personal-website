@@ -1,278 +1,243 @@
-import {
-  FlaskConical,
-  GraduationCap,
-  Building,
-  Users,
-  Calendar,
-  MapPin,
-  Award,
-} from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "~/components/ui/card";
-import { Badge } from "~/components/ui/badge";
+import Image from "next/image";
+import Link from "next/link";
+import { BrandMark } from "~/components/BrandMark";
+import { PageShell } from "~/components/PageShell";
+import { PageHeading } from "~/components/PageHeading";
 import {
   experiences,
+  educationList,
   awards,
   conferences,
   technicalSkills,
   relevantCoursework,
 } from "~/lib/data";
+import "./experience.css";
 
-export default function ExperiencePage() {
-  const researchExperience = experiences.filter(
-    (exp) => exp.type === "research",
-  );
-  const teachingExperience = experiences.filter(
-    (exp) => exp.type === "teaching",
-  );
-  const professionalExperience = experiences.filter(
-    (exp) => exp.type === "professional",
-  );
-  const leadershipExperience = experiences.filter(
-    (exp) => exp.type === "leadership",
-  );
+const sections = [
+  {
+    type: "professional",
+    title: "Work",
+    id: "professional-experience",
+  },
+  { type: "research", title: "Research", id: "research-experience" },
+  { type: "teaching", title: "Teaching", id: "teaching-experience" },
+  { type: "leadership", title: "Leadership", id: "leadership-and-activities" },
+];
 
-  const getIcon = (type: string) => {
-    switch (type) {
-      case "research":
-        return FlaskConical;
-      case "teaching":
-        return GraduationCap;
-      case "professional":
-        return Building;
-      case "leadership":
-        return Users;
-      default:
-        return Building;
-    }
-  };
+const organizationMarks: Readonly<Partial<Record<string, string>>> = {
+  "Boston University": "boston-university",
+  "Bucknell University": "bucknell",
+  "Hadlock Technologies LLC": "hadlock",
+  Kibu: "kibu",
+  "Riverhead Raceway": "riverhead-raceway",
+};
 
-  const renderExperienceSection = (
-    title: string,
-    experiences: typeof researchExperience,
-    delay = 1,
-  ) => (
-    <section className="animate-fade-in-up space-y-6">
-      <h2 className="text-2xl font-bold">{title}</h2>
-      <div className="space-y-6">
-        {experiences.map((exp, index) => {
-          const IconComponent = getIcon(exp.type);
-          return (
-            <div
-              key={index}
-              className={`animate-fade-in-up-delay-${Math.min(delay + index, 4)} card-hover`}
-            >
-              <Card>
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-start gap-3">
-                        <IconComponent className="mt-1 h-6 w-6 flex-shrink-0 text-primary" />
-                        <div className="min-w-0 flex-1">
-                          <CardTitle className="break-words text-lg leading-tight">
-                            {exp.title}
-                          </CardTitle>
-                          <CardDescription className="mt-1 break-words text-base font-medium">
-                            {exp.organization}
-                          </CardDescription>
-                          <div className="mt-2 flex flex-wrap gap-4 text-sm text-muted-foreground">
-                            <div className="flex items-center gap-1">
-                              <MapPin className="h-3 w-3" />
-                              {exp.location}
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <Calendar className="h-3 w-3" />
-                              {exp.period}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <ul className="space-y-3">
-                    {exp.description.map((item, itemIndex) => (
-                      <li key={itemIndex} className="flex items-start gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
-                        <span className="break-words leading-relaxed text-muted-foreground">
-                          {item}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
+function groupRoles(type: string) {
+  const groups = new Map<string, typeof experiences>();
 
+  for (const entry of experiences) {
+    if (entry.type !== type) continue;
+    const organization = entry.organization.includes("Bucknell")
+      ? "Bucknell University"
+      : entry.organization;
+    const roles = groups.get(organization);
+    if (roles) roles.push(entry);
+    else groups.set(organization, [entry]);
+  }
+
+  return Array.from(groups);
+}
+
+function OrganizationName({ name }: { name: string }) {
+  const mark = organizationMarks[name];
   return (
-    <div className="space-y-12">
-      {/* Header */}
-      <section className="animate-fade-in-up prose prose-zinc max-w-none dark:prose-invert">
-        <div className="flex items-start gap-3">
-          <Building className="h-8 w-8 text-primary" />
-          <div>
-            <h1 className="mb-2 text-2xl font-bold">Experience</h1>
-          </div>
+    <>
+      {mark && <BrandMark brand={mark} />}
+      {name}
+    </>
+  );
+}
+
+export const metadata = { title: "Experience" };
+export default function ExperiencePage() {
+  return (
+    <PageShell
+      heading={
+        <div className="experience-intro">
+          <Image
+            alt="Portrait of Sean O’Connor"
+            src="/headshot.webp"
+            width={144}
+            height={144}
+            priority
+          />
+          <PageHeading
+            title="Experience"
+            description="I’m a software engineer at Kibu and the founder of Hadlock Technologies. I got my start at Riverhead Raceway, where I ran IT and wrote software for race day."
+          />
         </div>
-        <p className="mt-2 text-lg text-muted-foreground">
-          My comprehensive experience across research, teaching, professional
-          development, and leadership roles.
-        </p>
-      </section>
-
-      {/* Research Experience */}
-      {renderExperienceSection("Research Experience", researchExperience, 1)}
-
-      {/* Teaching Experience */}
-      {renderExperienceSection("Teaching Experience", teachingExperience, 2)}
-
-      {/* Professional Experience */}
-      {renderExperienceSection(
-        "Professional Experience",
-        professionalExperience,
-        3,
-      )}
-
-      {/* Leadership & Activities */}
-      {renderExperienceSection(
-        "Leadership & Activities",
-        leadershipExperience,
-        4,
-      )}
-
-      {/* Technical Skills */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Technical Skills</h2>
-        <div className="grid-equal-height grid gap-6 md:grid-cols-2">
-          {Object.entries(technicalSkills).map(([category, skills], index) => (
-            <div
-              key={category}
-              className={`animate-fade-in-up-delay-${Math.min(index + 1, 4)} card-hover`}
-            >
-              <Card className="card-full-height">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">{category}</CardTitle>
-                </CardHeader>
-                <CardContent className="card-content-stretch pt-0">
-                  <div className="flex flex-wrap gap-2">
-                    {skills.map((skill) => (
-                      <Badge
-                        key={skill}
-                        variant="secondary"
-                        className="text-xs"
-                      >
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          ))}
+      }
+      headingLinks={
+        <div className="experience-nav">
+          <nav
+            className="directory-section-links"
+            aria-label="Experience sections"
+          >
+            {sections.map((section) => (
+              <a key={section.id} href={`#${section.id}`}>
+                {section.title}
+              </a>
+            ))}
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#recognition">Recognition</a>
+          </nav>
+          <Link href="/cv">Résumé &amp; CV</Link>
         </div>
-      </section>
-
-      {/* Conferences & Presentations */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Conferences & Presentations</h2>
-        <div className="grid-equal-height grid gap-4 md:grid-cols-1 lg:grid-cols-2">
-          {conferences.map((conf, index) => (
-            <div
-              key={index}
-              className={`animate-fade-in-up-delay-${Math.min(index + 1, 4)} card-hover`}
-            >
-              <Card className="card-full-height">
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <div className="min-w-0">
-                      <CardTitle className="break-words text-lg leading-tight">
-                        {conf.title}
-                      </CardTitle>
-                      <CardDescription className="mt-1 break-words">
-                        {conf.location} • {conf.date}
-                      </CardDescription>
-                    </div>
-                    <Award className="h-5 w-5 flex-shrink-0 text-muted-foreground" />
-                  </div>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <p className="text-muted-foreground">{conf.presentation}</p>
-                </CardContent>
-              </Card>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Awards & Recognition */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Awards & Recognition</h2>
-        <div className="grid-equal-height grid gap-4 md:grid-cols-2">
-          {awards.map((award, index) => (
-            <div
-              key={index}
-              className={`animate-fade-in-up-delay-${Math.min(index + 1, 4)} card-hover`}
-            >
-              <Card className="card-full-height">
-                <CardHeader className="pb-3">
-                  <div className="flex items-start gap-3">
-                    <Award className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                    <div className="min-w-0">
-                      <CardTitle className="break-words text-base leading-tight">
-                        {award.title}
-                      </CardTitle>
-                      {award.organization && (
-                        <CardDescription className="mt-1 break-words">
-                          {award.organization} • {award.year}
-                        </CardDescription>
+      }
+    >
+      <div className="experience-page">
+        {sections.map((section) => (
+          <section
+            key={section.id}
+            id={section.id}
+            className="experience-section"
+          >
+            <h2>{section.title}</h2>
+            <div className="experience-entries">
+              {groupRoles(section.type).map(([organization, roles]) => (
+                <div className="experience-organization" key={organization}>
+                  <header className="experience-entry-heading">
+                    <h3>
+                      <OrganizationName name={organization} />
+                    </h3>
+                    {roles[0]?.location && <span>{roles[0].location}</span>}
+                  </header>
+                  {roles.map((role) => (
+                    <article className="experience-role" key={role.title}>
+                      <div className="experience-entry-heading">
+                        <h4>{role.title}</h4>
+                        <span>{role.period}</span>
+                      </div>
+                      {role.organization !== organization && (
+                        <p className="experience-affiliation">
+                          {role.organization.replace(
+                            ", Bucknell University",
+                            "",
+                          )}
+                        </p>
                       )}
-                    </div>
-                  </div>
-                </CardHeader>
-                {award.description && (
-                  <CardContent className="card-content-stretch pt-0">
-                    <p className="break-words text-sm leading-relaxed text-muted-foreground">
-                      {award.description}
-                    </p>
-                  </CardContent>
-                )}
-              </Card>
+                      {role.description[0] && <p>{role.description[0]}</p>}
+                      {role.description.length > 1 && (
+                        <details>
+                          <summary>
+                            Role details
+                            <span className="sr-only"> for {role.title}</span>
+                          </summary>
+                          <ul>
+                            {role.description.slice(1).map((line) => (
+                              <li key={line}>{line}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              ))}
+              {section.type === "research" && (
+                <Link href="/publications">Publications and thesis</Link>
+              )}
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Relevant Coursework */}
-      <section className="animate-fade-in-up space-y-6">
-        <h2 className="text-2xl font-bold">Relevant Coursework</h2>
-        <div className="animate-fade-in-up-delay-1">
-          <Card>
-            <CardContent className="pt-6">
-              <ul className="space-y-3">
-                {relevantCoursework.map((course, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
-                    <span className="break-words leading-relaxed text-muted-foreground">
-                      {course}
-                    </span>
-                  </li>
+          </section>
+        ))}
+        <section id="education" className="experience-section">
+          <h2>Education</h2>
+          <div className="experience-entries">
+            {educationList.map((entry) => (
+              <article
+                className="experience-organization"
+                key={entry.institution}
+              >
+                <header className="experience-entry-heading">
+                  <h3>
+                    <OrganizationName name={entry.institution} />
+                  </h3>
+                  <span>
+                    {entry.graduated ? "" : "Expected "}
+                    {entry.expectedGraduation}
+                  </span>
+                </header>
+                <p>{entry.degree}</p>
+                {entry.engineeringGpa && (
+                  <p className="experience-affiliation">
+                    GPA {entry.gpa} · Engineering GPA {entry.engineeringGpa}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="skills" className="experience-section">
+          <h2>Tools & skills</h2>
+          <div className="experience-entries">
+            <details>
+              <summary>Technical skills</summary>
+              <dl className="experience-skills">
+                {Object.entries(technicalSkills).map(([category, skills]) => (
+                  <div key={category}>
+                    <dt>{category}</dt>
+                    <dd>{skills.join(" · ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+            <details>
+              <summary>Relevant coursework</summary>
+              <ul>
+                {relevantCoursework.map((course) => (
+                  <li key={course}>{course}</li>
                 ))}
               </ul>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-    </div>
+            </details>
+          </div>
+        </section>
+        <section id="recognition" className="experience-section">
+          <h2>Talks & recognition</h2>
+          <div className="experience-entries">
+            {conferences.map((item) => (
+              <article className="experience-organization" key={item.title}>
+                <header className="experience-entry-heading">
+                  <h3>{item.title}</h3>
+                  <span>
+                    {item.date} · {item.location}
+                  </span>
+                </header>
+                <p>{item.presentation}</p>
+                {item.youtubeUrl && (
+                  <a href={item.youtubeUrl} target="_blank" rel="noreferrer">
+                    Watch talk
+                  </a>
+                )}
+              </article>
+            ))}
+            <details className="experience-awards">
+              <summary>
+                Awards & recognition <span>{awards.length}</span>
+              </summary>
+              {awards.map((item) => (
+                <article className="experience-role" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p className="experience-affiliation">
+                    {item.organization} · {item.year}
+                  </p>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </details>
+          </div>
+        </section>
+      </div>
+    </PageShell>
   );
 }

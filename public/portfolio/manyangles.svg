@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="608" viewBox="0 0 900 608">
+  <rect width="900" height="608" fill="#e9edfc"/>
+  <g fill="none" stroke="#cad3f3" stroke-width="2">
+    <rect x="211" y="93" width="260" height="325" rx="12" transform="rotate(-16 341 255)"/>
+    <rect x="427" y="142" width="260" height="325" rx="12" transform="rotate(16 557 305)"/>
+  </g>
+  <rect x="335" y="141" width="230" height="230" rx="32" fill="#3156c8"/>
+  <g transform="translate(387 193) scale(4)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 4H8a4 4 0 0 0-4 4v6M18 4h6a4 4 0 0 1 4 4v6M28 18v6a4 4 0 0 1-4 4h-6M14 28H8a4 4 0 0 1-4-4v-6"/>
+    <circle cx="21" cy="11" r="2" fill="#fff" stroke="none"/>
+    <path d="m8.5 22 5-6.2a1.7 1.7 0 0 1 2.6-.1l2.6 2.9 1.7-1.8a1.7 1.7 0 0 1 2.5 0l1.6 1.8"/>
+  </g>
+  <text x="450" y="461" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="600" letter-spacing="-2" fill="#233463">Manyangles</text>
+  <text x="450" y="502" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#53638b">Event photo sharing</text>
+</svg>

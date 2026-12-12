@@ -6,8 +6,10 @@ A modern, responsive personal website built with Next.js, TypeScript, and Tailwi
 
 - Responsive design optimized for all screen sizes
 - Dark mode support
-- PDF rendering for CV display
-- Project showcase with filtering and sorting
+- Direct résumé and CV PDF links
+- Three selected projects and a compact archive with expandable details
+- Reusable shadcn-based project and publication components
+- Native disclosures and responsive photo galleries
 - Built with modern web technologies
 
 ## Tech Stack
@@ -27,12 +29,12 @@ A modern, responsive personal website built with Next.js, TypeScript, and Tailwi
 
 2. Install dependencies:
    ```bash
-   pnpm install
+   bun install
    ```
 
 3. Start the development server:
    ```bash
-   pnpm dev
+   bun dev
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser

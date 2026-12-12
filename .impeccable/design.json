@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T11:03:45.748Z",
+  "title": "Design System: Sean O’Connor",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "tonalRamp": [
+          "oklch(15% 0.0013 95.10)",
+          "oklch(26% 0.0030 95.10)",
+          "oklch(38% 0.0043 95.10)",
+          "oklch(49% 0.0054 95.10)",
+          "oklch(61% 0.0051 95.10)",
+          "oklch(72% 0.0041 95.10)",
+          "oklch(84% 0.0026 95.10)",
+          "oklch(95% 0.0008 95.10)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy",
+        "tonalRamp": [
+          "oklch(15% 0.0114 248.50)",
+          "oklch(26% 0.0251 248.50)",
+          "oklch(38% 0.0360 248.50)",
+          "oklch(49% 0.0456 248.50)",
+          "oklch(61% 0.0433 248.50)",
+          "oklch(72% 0.0347 248.50)",
+          "oklch(84% 0.0219 248.50)",
+          "oklch(95% 0.0068 248.50)"
+        ]
+      },
+      "reading-muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "tonalRamp": [
+          "oklch(15% 0.0060 243.79)",
+          "oklch(26% 0.0132 243.79)",
+          "oklch(38% 0.0189 243.79)",
+          "oklch(49% 0.0239 243.79)",
+          "oklch(61% 0.0228 243.79)",
+          "oklch(72% 0.0182 243.79)",
+          "oklch(84% 0.0115 243.79)",
+          "oklch(95% 0.0036 243.79)"
+        ]
+      },
+      "reading-rule": {
+        "role": "neutral",
+        "displayName": "Warm gray",
+        "tonalRamp": [
+          "oklch(15% 0.0034 106.68)",
+          "oklch(26% 0.0074 106.68)",
+          "oklch(38% 0.0107 106.68)",
+          "oklch(49% 0.0135 106.68)",
+          "oklch(61% 0.0129 106.68)",
+          "oklch(72% 0.0103 106.68)",
+          "oklch(84% 0.0065 106.68)",
+          "oklch(95% 0.0020 106.68)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Deep teal",
+        "tonalRamp": [
+          "oklch(15% 0.0209 189.24)",
+          "oklch(26% 0.0459 189.24)",
+          "oklch(38% 0.0660 189.24)",
+          "oklch(49% 0.0835 189.24)",
+          "oklch(61% 0.0793 189.24)",
+          "oklch(72% 0.0635 189.24)",
+          "oklch(84% 0.0401 189.24)",
+          "oklch(95% 0.0125 189.24)"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Midnight blue",
+        "tonalRamp": [
+          "oklch(15% 0.0068 246.94)",
+          "oklch(26% 0.0151 246.94)",
+          "oklch(38% 0.0216 246.94)",
+          "oklch(49% 0.0274 246.94)",
+          "oklch(61% 0.0260 246.94)",
+          "oklch(72% 0.0208 246.94)",
+          "oklch(84% 0.0131 246.94)",
+          "oklch(95% 0.0041 246.94)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Warm white",
+        "tonalRamp": [
+          "oklch(15% 0.0038 90.24)",
+          "oklch(26% 0.0084 90.24)",
+          "oklch(38% 0.0120 90.24)",
+          "oklch(49% 0.0152 90.24)",
+          "oklch(61% 0.0144 90.24)",
+          "oklch(72% 0.0115 90.24)",
+          "oklch(84% 0.0073 90.24)",
+          "oklch(95% 0.0023 90.24)"
+        ]
+      },
+      "reading-muted-dark": {
+        "role": "neutral",
+        "displayName": "Pale slate",
+        "tonalRamp": [
+          "oklch(15% 0.0041 239.16)",
+          "oklch(26% 0.0091 239.16)",
+          "oklch(38% 0.0131 239.16)",
+          "oklch(49% 0.0165 239.16)",
+          "oklch(61% 0.0157 239.16)",
+          "oklch(72% 0.0126 239.16)",
+          "oklch(84% 0.0079 239.16)",
+          "oklch(95% 0.0025 239.16)"
+        ]
+      },
+      "reading-rule-dark": {
+        "role": "neutral",
+        "displayName": "Blue gray",
+        "tonalRamp": [
+          "oklch(15% 0.0070 242.58)",
+          "oklch(26% 0.0154 242.58)",
+          "oklch(38% 0.0221 242.58)",
+          "oklch(49% 0.0280 242.58)",
+          "oklch(61% 0.0266 242.58)",
+          "oklch(72% 0.0213 242.58)",
+          "oklch(84% 0.0134 242.58)",
+          "oklch(95% 0.0042 242.58)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Light teal",
+        "tonalRamp": [
+          "oklch(15% 0.0261 182.14)",
+          "oklch(26% 0.0575 182.14)",
+          "oklch(38% 0.0826 182.14)",
+          "oklch(49% 0.1046 182.14)",
+          "oklch(61% 0.0993 182.14)",
+          "oklch(72% 0.0795 182.14)",
+          "oklch(84% 0.0502 182.14)",
+          "oklch(95% 0.0157 182.14)"
+        ]
+      },
+      "print": {
+        "role": "neutral",
+        "displayName": "Photo paper",
+        "tonalRamp": [
+          "oklch(15% 0.0010 91.45)",
+          "oklch(26% 0.0023 91.45)",
+          "oklch(38% 0.0032 91.45)",
+          "oklch(49% 0.0041 91.45)",
+          "oklch(61% 0.0039 91.45)",
+          "oklch(72% 0.0031 91.45)",
+          "oklch(84% 0.0020 91.45)",
+          "oklch(95% 0.0006 91.45)"
+        ]
+      },
+      "caption": {
+        "role": "neutral",
+        "displayName": "Caption ink",
+        "tonalRamp": [
+          "oklch(15% 0.0086 237.71)",
+          "oklch(26% 0.0190 237.71)",
+          "oklch(38% 0.0273 237.71)",
+          "oklch(49% 0.0345 237.71)",
+          "oklch(61% 0.0328 237.71)",
+          "oklch(72% 0.0262 237.71)",
+          "oklch(84% 0.0166 237.71)",
+          "oklch(95% 0.0052 237.71)"
+        ]
+      },
+      "postmark": {
+        "role": "primary",
+        "displayName": "Stamp teal",
+        "tonalRamp": [
+          "oklch(15% 0.0199 187.71)",
+          "oklch(26% 0.0437 187.71)",
+          "oklch(38% 0.0628 187.71)",
+          "oklch(49% 0.0795 187.71)",
+          "oklch(61% 0.0755 187.71)",
+          "oklch(72% 0.0604 187.71)",
+          "oklch(84% 0.0382 187.71)",
+          "oklch(95% 0.0119 187.71)"
+        ]
+      },
+      "postmark-dark": {
+        "role": "primary",
+        "displayName": "Lagoon",
+        "tonalRamp": [
+          "oklch(15% 0.0268 184.36)",
+          "oklch(26% 0.0590 184.36)",
+          "oklch(38% 0.0848 184.36)",
+          "oklch(49% 0.1073 184.36)",
+          "oklch(61% 0.1020 184.36)",
+          "oklch(72% 0.0816 184.36)",
+          "oklch(84% 0.0515 184.36)",
+          "oklch(95% 0.0161 184.36)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home greeting"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Directory and article titles"
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Home section headings"
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductory paragraphs"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Article prose"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Index entries"
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Main navigation"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Links to full indexes"
+      },
+      "location": {
+        "displayName": "Location",
+        "purpose": "Handwritten place names"
+      }
+    },
+    "shadows": [
+      {
+        "name": "print",
+        "value": "0 3px 5px #301e0c13, 0 13px 26px #4436241c, 0 1px 2px #342b201a",
+        "purpose": "Separate overlapping photo prints."
+      },
+      {
+        "name": "project-mark",
+        "value": "0 1px 3px #26150020",
+        "purpose": "Lift a small project mark off the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "uncover",
+        "value": "0.42s ease-out",
+        "purpose": "Reveal the front print when motion is allowed."
+      },
+      {
+        "name": "fan",
+        "value": "0.48s cubic-bezier(0.18, 0.82, 0.24, 1)",
+        "purpose": "Move the second print on hover when motion is allowed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "940px"
+      },
+      {
+        "name": "stacked",
+        "value": "800px"
+      },
+      {
+        "name": "phone",
+        "value": "580px"
+      },
+      {
+        "name": "narrow",
+        "value": "375px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "The current page has a teal underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"/projects\">Projects</a><a href=\"/publications\">Research</a><a href=\"/blog\" aria-current=\"page\">Writing</a><a href=\"/travel\">Travel</a><a href=\"/experience\">Experience</a><a href=\"/cv\" aria-label=\"Résumé &amp; CV\">CV</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:.25rem clamp(.95rem,2.4vw,2rem);font:520 .97rem/1.65 var(--font-text, \"DM Sans\"),system-ui,sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:2.25rem;color:var(--ink,#192e42);text-decoration:none}.ds-nav a:hover,.ds-nav a[aria-current]{color:var(--accent,#006d68)}.ds-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.45em} .ds-nav a:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Mobile menu",
+      "kind": "button",
+      "refersTo": "menu",
+      "description": "Collapsed navigation on small screens.",
+      "html": "<button type=\"button\" class=\"ds-menu\" aria-expanded=\"false\">Menu <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg></button>",
+      "css": ".ds-menu{background:none;border:0;padding:0;display:flex;align-items:center;gap:.4rem;min-height:44px;font:550 .875rem/1.65 var(--font-text, \"DM Sans\"),system-ui,sans-serif;color:var(--ink,#192e42);cursor:pointer} .ds-menu:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Index link",
+      "kind": "custom",
+      "refersTo": "index-link",
+      "description": "Link from a section heading to its full list.",
+      "html": "<a class=\"ds-more\" href=\"/projects\">All projects <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a>",
+      "css": ".ds-more{display:inline-flex;align-items:center;min-height:2.3rem;gap:.5rem;font:600 .92rem/1.4 var(--font-text, \"DM Sans\"),system-ui,sans-serif;color:var(--accent,#006d68);text-decoration:none}.ds-more:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 60%,transparent)} .ds-more:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Writing entry",
+      "kind": "custom",
+      "refersTo": "index-row",
+      "description": "A single link covers the date, title and arrow.",
+      "html": "<a class=\"ds-row\" href=\"/blog/design-system\"><span><time datetime=\"2025-12\">Dec 2025</time><strong>Designing My Personal Site</strong></span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a>",
+      "css": ".ds-row{display:flex;align-items:center;gap:1rem;min-height:5.5rem;padding:.9rem 0;color:var(--ink,#192e42);text-decoration:none;font:400 1.125rem/1.38 var(--font-text, \"DM Sans\"),system-ui,sans-serif}.ds-row strong{display:block;font-size:1.13rem;font-weight:610;letter-spacing:-.015em}.ds-row time{display:block;font-size:.87rem;color:var(--reading-muted,#53606b);margin-bottom:.22rem}.ds-row svg{margin-left:auto;flex:none;color:var(--reading-muted,#53606b)}.ds-row:hover{color:var(--accent,#006d68)} .ds-row:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Postcard arrow",
+      "kind": "button",
+      "refersTo": "postcard-button",
+      "description": "A borderless control on the photo paper.",
+      "html": "<button class=\"ds-turn\" type=\"button\" aria-label=\"Next postcard\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></button>",
+      "css": ".ds-turn{display:grid;place-items:center;width:2.55rem;height:2.65rem;cursor:pointer;background:none;border:0;padding:0;color:#243845}.ds-turn:hover{color:#00655f}@media(max-width:940px){.ds-turn{width:2.15rem}}@media(max-width:580px){.ds-turn{width:2rem}}@media(max-width:375px){.ds-turn{width:1.8rem}} .ds-turn:focus-visible{outline:2px solid #00655f;outline-offset:4px}"
+    },
+    {
+      "name": "Postcard caption",
+      "kind": "custom",
+      "refersTo": "print-caption",
+      "description": "A handwritten location shares the print margin with a tabular counter and arrow buttons.",
+      "html": "<div class=\"ds-strip\"><span class=\"ds-place\">Florence, Italy</span><div class=\"ds-controls\"><button class=\"ds-turn\" type=\"button\" aria-label=\"Previous postcard\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg></button><span>1 / 6</span><button class=\"ds-turn\" type=\"button\" aria-label=\"Next postcard\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></button></div></div>",
+      "css": ".ds-strip{background:#fffefb;color:#243845;padding:0 2.5% 0 5%;height:clamp(3.6rem,5vw,4.4rem);display:flex;align-items:center;justify-content:space-between;gap:.15rem}.ds-place{font:500 clamp(1.4rem,2.15vw,1.9rem)/1 var(--font-pen,Caveat),cursive;rotate:-2deg}.ds-controls{display:flex;align-items:center;gap:2px;font:520 .82rem/1.65 var(--font-text, \"DM Sans\"),system-ui,sans-serif;font-variant-numeric:tabular-nums}@media(max-width:580px){.ds-place{font-size:clamp(1.16rem,5.45vw,1.6rem)}.ds-controls{font-size:.72rem}}@media(max-width:375px){.ds-controls{gap:0}}.ds-turn{display:grid;place-items:center;width:2.55rem;height:2.65rem;cursor:pointer;background:none;border:0;padding:0;color:#243845}.ds-turn:hover{color:#00655f}@media(max-width:940px){.ds-turn{width:2.15rem}}@media(max-width:580px){.ds-turn{width:2rem}}@media(max-width:375px){.ds-turn{width:1.8rem}} .ds-turn:focus-visible{outline:2px solid #00655f;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Postcards home",
+    "overview": "Sean’s photographs sit on ivory paper beside a personal introduction. A handwritten place name and a teal postmark connect each picture to a trip.\n\nThe main site carries the same ink, paper and book typography into its directories and essays. Fine rules separate entries so a reader can scan dates and titles together. Standalone experiments and earlier layout studies keep their own styles.",
+    "keyCharacteristics": [
+      "Original photographs with handwritten locations",
+      "Deep blue type and small teal accents",
+      "Open columns and thin horizontal rules"
+    ],
+    "rules": [
+      {
+        "name": "The Print Rule",
+        "body": "Keep the photo border and caption strip warm white with dark lettering in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Handwriting Rule",
+        "body": "Use Caveat for the place on a print. Set the counter and controls in DM Sans.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep the location and controls legible against the print in dark mode.",
+      "Do preserve the original image proportions in the body of an article."
+    ],
+    "donts": [
+      "Don't put separate shadows or backgrounds behind index rows.",
+      "Don't rely on swiping as the only way to change a photograph."
+    ]
+  }
+}

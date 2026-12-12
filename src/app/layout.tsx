@@ -3,37 +3,56 @@ import type { Metadata } from "next";
 import { env } from "~/env";
 import { Footer } from "~/components/Footer";
 import { Navigation } from "~/components/Navigation";
-import { Sidebar } from "~/components/Sidebar";
-import { BreadcrumbWrapper } from "~/components/BreadcrumbWrapper";
-import { BreadcrumbProvider } from "~/context/BreadcrumbContext";
+import { SiteFrame } from "~/components/SiteFrame";
 
-import { inter, playfair } from "~/lib/fonts";
 import { description, name } from "~/lib/data";
 import "~/styles/globals.css";
+import "~/styles/reading.css";
+import "~/styles/directory.css";
+import "~/styles/postcards.css";
+import { Newsreader, Caveat, DM_Sans } from "next/font/google";
+
+const book = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-book",
+  display: "swap",
+});
+const handwriting = Caveat({
+  subsets: ["latin"],
+  weight: "500",
+  variable: "--font-pen",
+  display: "swap",
+});
+const sans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-text",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: `${name[0]?.first} ${name[0]?.last}`,
   description: description,
-  icons: [{ rel: "icon", url: "/favicon.ico" }],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 64x64" },
+      { url: "/interlock-icon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: React.PropsWithChildren) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable}`}
+      className={`font-sans ${book.variable} ${handwriting.variable} ${sans.variable}`}
       suppressHydrationWarning
     >
       <body
-        className="relative flex min-h-screen flex-col bg-background font-sans text-foreground"
+        className="flex min-h-screen flex-col bg-background font-sans text-foreground"
         suppressHydrationWarning
       >
-        {/* Background Elements */}
-        <div className="pointer-events-none fixed inset-0 -z-10 flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
-          <div className="animate-blob h-[800px] w-[800px] rounded-full bg-neutral-400/40 blur-3xl dark:bg-neutral-500/30"></div>
-        </div>
-
         {env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && (
           <Script
             defer
@@ -45,20 +64,12 @@ export default function RootLayout({ children }: React.PropsWithChildren) {
           />
         )}
 
-        <BreadcrumbProvider>
-          <Navigation />
-          <div className="flex flex-1 flex-col pt-24 lg:flex-row">
-            <Sidebar />
-            <div className="min-w-0 flex-1 lg:pl-96">
-              <div className="mx-auto max-w-screen-xl px-6 sm:px-8 lg:pl-0 lg:pr-8">
-                <main className="pb-8 pt-4">
-                  <BreadcrumbWrapper />
-                  {children}
-                </main>
-              </div>
-            </div>
-          </div>
-        </BreadcrumbProvider>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+
+        <Navigation />
+        <SiteFrame>{children}</SiteFrame>
         <Footer />
       </body>
     </html>
