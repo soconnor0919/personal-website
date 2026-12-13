@@ -3,7 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useState, useRef } from "react";
+import { useLayoutEffect, useState, useRef } from "react";
+import { play } from "~/lib/site-motion";
+
+const sizes = "(max-width: 560px) 80vw, (max-width: 860px) 400px, 36vw";
 
 const photos = [
   {
@@ -92,9 +95,24 @@ function Postmark() {
 
 export function Postcards() {
   const [index, setIndex] = useState(0);
-  const start = useRef<number | null>(null);
-  const step = (n: number) =>
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const front = useRef<HTMLDivElement>(null);
+  const direction = useRef(0);
+  const step = (n: number) => {
+    direction.current = n;
     setIndex((i) => (i + n + photos.length) % photos.length);
+  };
+
+  // Keep the focused controls mounted. The entire print, including its
+  // handwriting and postmark, comes from the chosen side of the stack.
+  useLayoutEffect(() => {
+    if (!front.current || !direction.current) return;
+    const from =
+      direction.current > 0
+        ? "translate(-4%, -1.5%) rotate(-8deg)"
+        : "translate(-3%, 1%) rotate(5deg)";
+    return play(front.current, { transform: [from, "none"] }, 0.42);
+  }, [index]);
   const photo = photos[index]!;
   return (
     <section
@@ -109,75 +127,95 @@ export function Postcards() {
       }}
     >
       <div className="print-stack">
-        {[2, 1, 0].map((offset) => {
-          const image = photos[(index + offset) % photos.length]!;
+        {[-1, 1].map((offset) => {
+          const image =
+            photos[(index + offset + photos.length) % photos.length]!;
           return (
             <div
-              key={image.src}
-              className={`print print-${offset}`}
-              aria-hidden={offset !== 0}
+              key={offset}
+              className={offset === 1 ? "print print-1" : "print print-2"}
+              aria-hidden="true"
             >
               <div className="photo">
                 <Image
                   fill
-                  alt={offset === 0 ? image.alt : ""}
+                  alt=""
                   src={image.src}
-                  sizes="(max-width: 560px) 80vw, (max-width: 860px) 400px, 36vw"
+                  sizes={sizes}
                   loading="eager"
-                  fetchPriority={offset === 0 ? "high" : "auto"}
                 />
               </div>
             </div>
           );
         })}
-        <Link
-          href={`/travel#${photo.trip}`}
-          className="photo-link"
-          aria-label={`See photos from ${photo.caption}`}
-          onTouchStart={(e) => {
-            start.current = e.touches[0]?.clientX ?? null;
-          }}
-          onTouchCancel={() => {
-            start.current = null;
-          }}
-          onTouchEnd={(e) => {
-            if (start.current !== null) {
-              const delta =
-                (e.changedTouches[0]?.clientX ?? start.current) - start.current;
-              if (Math.abs(delta) > 50) step(delta < 0 ? 1 : -1);
-              start.current = null;
-            }
-          }}
-        />
-        <div className="print-caption">
-          <span aria-live="polite" aria-atomic="true">
-            {photo.caption}
-            <span className="sr-only">
-              , photo {index + 1} of {photos.length}
-            </span>
-          </span>
-          <div className="turn">
-            <button
-              type="button"
-              aria-label="Previous postcard"
-              onClick={() => step(-1)}
-            >
-              <ArrowLeft aria-hidden="true" size={19} />
-            </button>
-            <span aria-hidden="true">
-              {index + 1} / {photos.length}
-            </span>
-            <button
-              type="button"
-              aria-label="Next postcard"
-              onClick={() => step(1)}
-            >
-              <ArrowRight aria-hidden="true" size={19} />
-            </button>
+        <div className="print print-0" ref={front}>
+          <div className="photo">
+            <Image
+              key={photo.src}
+              fill
+              alt={photo.alt}
+              src={photo.src}
+              sizes={sizes}
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
+          <Link
+            href={`/travel#${photo.trip}`}
+            className="photo-link"
+            aria-label={`See photos from ${photo.caption}`}
+            onTouchStart={(e) => {
+              const touch = e.touches[0];
+              start.current =
+                touch && e.touches.length === 1
+                  ? { x: touch.clientX, y: touch.clientY }
+                  : null;
+            }}
+            onTouchCancel={() => {
+              start.current = null;
+            }}
+            onTouchEnd={(e) => {
+              const origin = start.current;
+              start.current = null;
+              const end = e.changedTouches[0];
+              if (!origin || !end) return;
+              const dx = end.clientX - origin.x;
+              if (
+                Math.abs(dx) > Math.max(50, Math.abs(end.clientY - origin.y))
+              ) {
+                if (e.cancelable) e.preventDefault();
+                step(dx < 0 ? 1 : -1);
+              }
+            }}
+          />
+          <div className="print-caption">
+            <span aria-hidden="true">{photo.caption}</span>
+            <div className="turn">
+              <button
+                type="button"
+                aria-label="Previous postcard"
+                onClick={() => step(-1)}
+              >
+                <ArrowLeft aria-hidden="true" size={19} />
+              </button>
+              <span aria-hidden="true">
+                {index + 1} / {photos.length}
+              </span>
+              <button
+                type="button"
+                aria-label="Next postcard"
+                onClick={() => step(1)}
+              >
+                <ArrowRight aria-hidden="true" size={19} />
+              </button>
+            </div>
+          </div>
+          <Postmark />
         </div>
-        <Postmark />
       </div>
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {photo.caption}, photo {index + 1} of {photos.length}
+      </span>
     </section>
   );
 }
