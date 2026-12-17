@@ -31,11 +31,6 @@ const nextConfig = {
           "https://git.soconnor.dev/soconnor/resume-cv/releases/download/latest/cv.pdf",
       },
       {
-        source: "/publications/resume.pdf",
-        destination:
-          "https://git.soconnor.dev/soconnor/resume-cv/releases/download/latest/resume.pdf",
-      },
-      {
         source: "/content/:path*",
         destination: "/api/content/:path*",
       },

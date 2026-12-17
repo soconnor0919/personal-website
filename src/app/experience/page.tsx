@@ -73,7 +73,7 @@ export default function ExperiencePage() {
           />
           <PageHeading
             title="Experience"
-            description="I’m a software engineer at Kibu and the founder of Hadlock Technologies. I got my start at Riverhead Raceway, where I ran IT and wrote software for race day."
+            description="I’m a software engineer at Kibu and the founder of Hadlock Technologies. I also write race-day software at Riverhead Raceway, where I got my start in IT."
           />
         </div>
       }

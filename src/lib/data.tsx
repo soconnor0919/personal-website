@@ -308,9 +308,9 @@ export const experiences: Experience[] = [
     title: "Software Developer",
     organization: "Riverhead Raceway",
     location: "Riverhead, NY",
-    period: "Oct 2020 – May 2026",
+    period: "Oct 2020 – Present",
     description: [
-      "I built web applications that replaced paper records at the track. The systems I worked on served more than 250,000 users a month and processed over $100,000 in payments.",
+      "I build and maintain software for race day, from live results to ticket sales. The systems I built replaced paper records at the track, serve more than 250,000 visitors a month, and have processed over $100,000 in payments.",
       "I built REST APIs and automated deployments with Docker and GitHub Actions.",
     ],
     type: "professional",

@@ -90,7 +90,7 @@ export default async function HomePage() {
             <a href="/experience#education">Boston University</a>.
           </p>
           <p>
-            I got my start writing software for race day at Riverhead Raceway.
+            I’ve written race-day software for Riverhead Raceway since 2020.
             At Bucknell, I built tools to study how people interact with robots.
           </p>
           <nav aria-label="Get in touch" className="correspondence">
